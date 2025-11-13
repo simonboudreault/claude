@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hover Image Reveal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hover-button {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .hover-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .image-preview {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            max-width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .container:hover .image-preview {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="hover-button" data-label="View Preview">
+            View Preview
+        </button>
+        <div class="image-preview">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop"
+                 alt="Preview Image"
+                 data-image-url="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop">
+        </div>
+    </div>
+
+    <!-- Optional: JavaScript for dynamic updates -->
+    <script>
+        // Example function to update button and image dynamically
+        function updatePreview(buttonLabel, imageUrl) {
+            const button = document.querySelector('.hover-button');
+            const image = document.querySelector('.image-preview img');
+
+            button.textContent = buttonLabel;
+            button.setAttribute('data-label', buttonLabel);
+
+            image.src = imageUrl;
+            image.setAttribute('data-image-url', imageUrl);
+        }
+
+        // Example usage (uncomment to test):
+        // updatePreview('Show Landscape', 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=300&fit=crop');
+    </script>
+</body>
+</html>
